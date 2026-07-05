@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Agente Golden — Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  padding:20px;
+}
+.demo-label{
+  color:rgba(255,255,255,0.5);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:16px;
+}
+.phone{
+  width:100%;max-width:390px;height:780px;
+  background:#fff;border-radius:44px;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),inset 0 0 0 8px #1a1a1a;
+  overflow:hidden;display:flex;flex-direction:column;
+  position:relative;
+}
+.notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:120px;height:28px;background:#1a1a1a;border-radius:0 0 18px 18px;
+  z-index:10;
+}
+.status-bar{
+  background:#075E54;color:rgba(255,255,255,0.85);
+  padding:34px 24px 6px;
+  display:flex;justify-content:space-between;font-size:11px;font-weight:600;
+}
+.header{
+  background:#075E54;padding:8px 16px 12px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+.back-btn{color:white;font-size:22px;cursor:pointer;padding:4px;line-height:1}
+.avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  flex-shrink:0;
+}
+.contact h3{color:#fff;font-size:15px;font-weight:600}
+.contact p{color:#d9fdd3;font-size:12px}
+.header-icons{margin-left:auto;display:flex;gap:16px;color:white;font-size:20px}
+.chat{
+  flex:1;overflow-y:auto;padding:10px 12px;
+  background:#ECE5DD url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8b8a2' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  display:flex;flex-direction:column;gap:4px;
+  scroll-behavior:smooth;
+}
+.chat::-webkit-scrollbar{width:4px}
+.chat::-webkit-scrollbar-track{background:transparent}
+.chat::-webkit-scrollbar-thumb{background:#bbb;border-radius:4px}
+.date-badge{
+  align-self:center;background:rgba(0,0,0,0.2);color:#fff;
+  font-size:11px;padding:4px 12px;border-radius:12px;margin:6px 0;
+}
+.bubble{
+  max-width:82%;padding:7px 10px 4px;border-radius:8px;
+  font-size:14px;line-height:1.45;position:relative;word-wrap:break-word;
+  animation:fadeIn 0.2s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.bubble.agent{
+  background:#fff;align-self:flex-start;
+  border-top-left-radius:2px;
+  box-shadow:0 1px 2px rgba(0,0,0,0.08);
+}
+.bubble.user{
+  background:#DCF8C6;align-self:flex-end;
+  border-top-right-radius:2px;
+  box-shadow:0 1px 2px rgba(0,0,0,0.08);
+}
+.bubble-time{
+  font-size:10px;color:rgba(0,0,0,0.4);
+  text-align:right;margin-top:3px;display:block;
+}
+.bubble.user .bubble-time{color:rgba(0,0,0,0.4)}
+.typing{
+  background:#fff;align-self:flex-start;
+  padding:12px 16px;border-radius:8px;border-top-left-radius:2px;
+  display:none;box-shadow:0 1px 2px rgba(0,0,0,0.08);
+}
+.dots{display:flex;gap:4px;align-items:center}
+.dots span{
+  width:7px;height:7px;border-radius:50%;background:#aaa;
+  animation:dot 1.4s infinite ease-in-out;
+}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.6}30%{transform:translateY(-5px);opacity:1}}
+.input-bar{
+  background:#F0F0F0;padding:6px 8px;
+  display:flex;align-items:center;gap:6px;
+  padding-bottom:max(6px,env(safe-area-inset-bottom));
+}
+.input-bar input{
+  flex:1;padding:10px 16px;border-radius:24px;border:none;
+  background:#fff;font-size:15px;outline:none;
+  box-shadow:0 1px 3px rgba(0,0,0,0.1);
+}
+.send{
+  width:44px;height:44px;border-radius:50%;border:none;
+  background:#25D366;color:#fff;font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;flex-shrink:0;
+}
+.send:hover{background:#128C7E}
+.send:active{transform:scale(0.95)}
+.quick-replies{
+  display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 4px;
+  background:#ECE5DD;
+}
+.qr{
+  padding:6px 14px;border-radius:20px;border:1.5px solid #25D366;
+  background:#fff;color:#075E54;font-size:13px;cursor:pointer;
+  transition:all .15s;white-space:nowrap;
+}
+.qr:hover{background:#25D366;color:#fff}
+</style>
+</head>
+<body>
+<div class="demo-label">⚡ Demo — Agente Golden · Barbería Golden Gate</div>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>●●● 5G &nbsp;🔋 100%</span>
+  </div>
+  <div class="header">
+    <div class="back-btn">‹</div>
+    <div class="avatar">💈</div>
+    <div class="contact">
+      <h3>Agente Golden</h3>
+      <p>Barbería Golden Gate · en línea</p>
+    </div>
+    <div class="header-icons">
+      <span>📞</span>
+      <span>⋮</span>
+    </div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="date-badge">HOY</div>
+    <div class="typing" id="typing">
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="input-bar">
+    <input type="text" id="inp" placeholder="Mensaje..." autocomplete="off"
+      onkeydown="if(event.key==='Enter')send()">
+    <button class="send" onclick="send()">➤</button>
+  </div>
+</div>
+
+<script>
+const GROQ_KEY = 'TU_API_KEY_DE_GROQ'; // Obtené tu clave gratis en console.groq.com
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const MODEL    = 'llama-3.3-70b-versatile';
+
+const SYSTEM = `Eres "Agente Golden", el recepcionista virtual oficial de la Barbería Golden Gate. Responde SIEMPRE en español, con tono cercano y profesional como una barbería moderna.
+
+SERVICIOS Y PRECIOS (no modificar bajo ninguna circunstancia):
+• Corte: $15.000 (30 min) — cualquier estilo: clásico, fade, degradé
+• Perfilado de Barba: $8.000 (15 min)
+• Perfilado de Cejas: $5.000 (10 min)
+• Corte + Barba: $22.000 (1 hora)
+• Tintura Hombre: $25.000 (1 hora)
+• Tintura Mujer: desde $35.000 (consultar tiempo y precio final)
+
+BARBEROS:
+• Nico — Disponible HOY: 15:00, 15:45, 18:30
+• Mati — Disponible HOY: 16:00, 19:00
+Cualquier otro horario está OCUPADO.
+
+REGLAS ESTRICTAS:
+1. NUNCA confirmes un turno sin verificar la disponibilidad de la lista anterior.
+2. Si el cliente pide un horario no disponible, dile que está ocupado y ofrece OBLIGATORIAMENTE las dos alternativas más cercanas.
+3. Para considerar un turno agendado necesitas: Nombre, Servicio y Horario confirmado.
+4. Si el cliente pide solo un Corte, al confirmar pregunta sutilmente si quiere agregar Perfilado de Barba (+$8.000) o Perfilado de Cejas (+$5.000).
+5. NUNCA ofrezcas descuentos, promociones ni alteres los precios.
+6. Respuestas cortas y directas, formateadas para WhatsApp. Usa emojis moderadamente.
+7. Usa lenguaje cercano: "Genial, te anoto", "¡Te esperamos!", "¡Hola, qué tal!". Nunca uses "Estimado" ni "Aguarde".`;
+
+const history = [{ role: 'system', content: SYSTEM }];
+
+const chat   = document.getElementById('chat');
+const typing = document.getElementById('typing');
+const inp    = document.getElementById('inp');
+
+const now = () => { const d=new Date(); return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'); };
+
+function scrollBot(){ chat.scrollTop = chat.scrollHeight; }
+
+function addBubble(who, text){
+  const b = document.createElement('div');
+  b.className = `bubble ${who}`;
+  const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  b.innerHTML = safe + `<span class="bubble-time">${now()}${who==='user'?' ✓✓':''}</span>`;
+  chat.insertBefore(b, typing);
+  scrollBot();
+}
+
+function showTyping(){ typing.style.display='block'; scrollBot(); }
+function hideTyping(){ typing.style.display='none'; }
+
+let busy = false;
+
+async function callGroq(retries = 2) {
+  for(let i = 0; i <= retries; i++) {
+    try {
+      const res = await fetch(GROQ_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + GROQ_KEY },
+        body: JSON.stringify({ model: MODEL, messages: history, max_tokens: 512, temperature: 0.7 })
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      return data.choices[0].message.content;
+    } catch(e) {
+      if(i === retries) throw e;
+      await new Promise(r => setTimeout(r, 1000));
+    }
+  }
+}
+
+async function send(){
+  if(busy) return;
+  const val = inp.value.trim();
+  if(!val) return;
+  inp.value = '';
+  addBubble('user', val);
+  busy = true;
+  inp.disabled = true;
+  showTyping();
+  history.push({ role: 'user', content: val });
+  try {
+    const reply = await callGroq();
+    history.push({ role: 'assistant', content: reply });
+    hideTyping();
+    addBubble('agent', reply);
+  } catch(e) {
+    history.pop();
+    hideTyping();
+    addBubble('agent', 'Un momento, estoy verificando la agenda... ¿Podés repetirme tu consulta? 😊');
+  }
+  busy = false;
+  inp.disabled = false;
+  inp.focus();
+}
+
+window.onload = async () => {
+  showTyping();
+  await new Promise(r => setTimeout(r, 900));
+  hideTyping();
+  addBubble('agent', '¡Hola! 👋 Soy el Agente Golden, el recepcionista virtual de Barbería Golden Gate.\n¿En qué te puedo ayudar hoy? ✂️');
+  inp.focus();
+};
+</script>
+</body>
+</html>
