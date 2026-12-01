@@ -1,12 +1,11 @@
-Coloca aquí la fuente de acento serif del diseño:
+Archivos estáticos del portfolio.
 
-    PPMondwest-Regular.woff2
+- shots/      Capturas de cada proyecto (2880x1800, Chrome headless a 1440x900 @2x).
+              Se referencian desde el campo `image` de cada proyecto en src/data.ts.
+              Si un proyecto no tiene `image`, se muestra un panel con degradado,
+              nombre y tecnologías.
+- demos/      Demos servidos desde el propio portfolio (ej: agente-golden.html).
+- Silkscreen-Regular.woff2, favicon.svg
 
-El sitio la carga desde /PPMondwest-Regular.woff2 (ver src/index.css).
-Mientras no esté el archivo, los textos de acento usan Georgia como
-fallback elegante — el sitio funciona igual, solo cambia la tipografía.
-
-También puedes reemplazar los screenshots automáticos de los proyectos
-(servicio microlink) por imágenes propias:
-  1. Guarda las capturas en esta carpeta /public (ej: taller-tohan.png)
-  2. En src/data.ts cambia el campo `image` del proyecto por "/taller-tohan.png"
+Fuente serif de acento: si se agrega /public/PPMondwest-Regular.woff2 el sitio la
+usa (ver src/index.css); mientras tanto cae a Georgia.

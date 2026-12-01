@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { highlights } from '../data'
+import { highlights, projects } from '../data'
 import { useInViewAnimation } from '../hooks/useInViewAnimation'
+
+// Sistemas con deploy público propio (excluye demos servidos desde este sitio).
+const liveCount = projects.filter((p) => p.live?.startsWith('http')).length
 
 // Tripled for a seamless infinite loop.
 const items = [...highlights, ...highlights, ...highlights]
@@ -82,7 +85,7 @@ export function HighlightsCarousel() {
           >
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
             <span className="text-sm font-medium text-slate-900">
-              6 sistemas en producción
+              {liveCount} sistemas en producción
             </span>
           </div>
         </div>

@@ -61,6 +61,16 @@ export const services = [
 // Frases reales derivadas de las capacidades técnicas de cada proyecto.
 export const highlights = [
   {
+    text: 'Despacho just-in-time: el cadete más cercano recibe la oferta para llegar justo cuando el pedido sale de cocina, con tarifa dinámica por distancia, clima y demanda.',
+    project: 'La Vieja Estación',
+    tag: 'Logística',
+  },
+  {
+    text: 'El cliente ve el plato en 3D y lo apoya a tamaño real sobre su mesa con la cámara del celular, sin instalar nada.',
+    project: 'Carta AR',
+    tag: 'Realidad aumentada',
+  },
+  {
     text: 'Autenticación con argon2id, JWT en cookies httpOnly, rate limiting y validación con Zod en cada endpoint. Seguridad de nivel producción por defecto.',
     project: 'Taller Tohan',
     tag: 'Seguridad',
@@ -102,6 +112,46 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    name: 'La Vieja Estación',
+    description:
+      'Sistema de pedidos y cadetería para una rotisería: tienda online con seguimiento en vivo, pantalla de cocina (KDS), PWA para cadetes con ofertas de viaje por GPS, tarifa dinámica, despacho just-in-time, pagos con Mercado Pago y avisos por WhatsApp y Web Push.',
+    tech: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'PWA'],
+    github: 'https://github.com/bonomart03/servicio-cadeteria',
+    live: 'https://la-vieja-estacion-nine.vercel.app',
+    image: '/shots/la-vieja-estacion.png',
+    accentFrom: '#1c1917',
+    accentTo: '#ea580c',
+  },
+  {
+    name: 'Carta AR',
+    description:
+      'Carta digital para restaurantes: cada plato se ve en 3D y, con la cámara del celular, se coloca a tamaño real sobre la mesa con realidad aumentada. Sin instalar ninguna app (Scene Viewer en Android, AR Quick Look en iPhone).',
+    tech: ['Next.js', 'TypeScript', '3D / AR', 'Vercel'],
+    github: 'https://github.com/bonomart03/carta-menu-ar',
+    live: 'https://carta-ar-next.vercel.app',
+    image: '/shots/carta-ar.png',
+    accentFrom: '#1f0f0b',
+    accentTo: '#dc2626',
+  },
+  {
+    name: 'Scraper de leads',
+    description:
+      'Herramienta de prospección: busca comercios en Google Maps, los puntúa por probabilidad de conversión, genera un mockup de sitio web para cada uno y redacta el mensaje de venta con un LLM.',
+    tech: ['Python', 'Scraping', 'LLM', 'SQLite'],
+    github: 'https://github.com/bonomart03/scraper-leads',
+    accentFrom: '#1e3a8a',
+    accentTo: '#facc15',
+  },
+  {
+    name: 'Agente IA',
+    description:
+      'Agente de IA en Python con arquitectura de razonar → herramienta → observar: herramientas (búsqueda, cálculo, clima), memoria de conversación y API para integrarlo en otros sistemas.',
+    tech: ['Python', 'FastAPI', 'LangGraph', 'Docker'],
+    github: 'https://github.com/bonomart03/agente-ia',
+    accentFrom: '#0f172a',
+    accentTo: '#7c3aed',
+  },
   {
     name: 'Tech House',
     description:
