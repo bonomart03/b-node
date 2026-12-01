@@ -4,6 +4,7 @@ import { ServicesSection } from './components/ServicesSection'
 import { HighlightsCarousel } from './components/HighlightsCarousel'
 import { ProjectsSection } from './components/ProjectsSection'
 import { PartnerSection } from './components/PartnerSection'
+import { AgentsSection } from './components/AgentsSection'
 import { Footer } from './components/Footer'
 import { CopyrightBar } from './components/CopyrightBar'
 import { BottomNav } from './components/BottomNav'
@@ -53,8 +54,8 @@ function Hero() {
         <Button href={whatsappLink} variant="primary">
           Empezá una conversación
         </Button>
-        <Button href="#projects" variant="secondary">
-          Ver proyectos
+        <Button href="#agentes" variant="secondary">
+          Ver agentes de IA
         </Button>
       </div>
     </section>
@@ -108,6 +109,7 @@ export default function App() {
     <main className="overflow-x-hidden pb-28">
       <Hero />
       <Marquee />
+      <AgentsSection />
       <StatementSection />
       <ServicesSection />
       <HighlightsCarousel />

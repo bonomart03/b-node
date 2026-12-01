@@ -76,3 +76,24 @@ body {
     animation: marquee 30s linear infinite;
   }
 }
+
+/* ------------------------- Chat de agentes (entrada) ----------------------- */
+@keyframes chatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-chat-in {
+  animation: chatIn 0.35s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-chat-in,
+  .animate-marquee {
+    animation: none;
+  }
+}

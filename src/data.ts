@@ -23,7 +23,7 @@ export const whatsappLink = `https://wa.me/${studio.whatsapp}?text=${encodeURICo
 
 // Bio del hero — tres párrafos, honestos y orientados a cliente.
 export const intro = [
-  'Diseño y construyo sistemas de software a medida: plataformas de gestión, e-commerce y aplicaciones móviles pensadas para negocios reales que necesitan orden, velocidad y control.',
+  'Diseño y construyo sistemas de software a medida y agentes de IA que los operan: plataformas de gestión, e-commerce y asistentes que atienden clientes, agendan, cobran y resuelven problemas por vos, 24/7.',
   'Trabajo full-stack de punta a punta — del modelo de datos a la interfaz — con foco en seguridad, código mantenible y despliegues que simplemente funcionan. Cada proyecto se entrega listo para producción.',
   'Los proyectos arrancan con una conversación. Contame qué problema querés resolver y armamos la solución.',
 ]
